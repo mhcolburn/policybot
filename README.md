@@ -1,8 +1,8 @@
 # PolicyBot — Commit Convention Enforcer
 
-One GitHub Action that enforces **Conventional Commits**, **PR title format**, and **PR description quality**. Zero config to start — add one line to your workflow.
+GitHub Action that enforces **Conventional Commits**, **PR title format**, and **PR description quality**. Zero config to start: add one line to your workflow.
 
-Implemented in Go and distributed as a Docker Action. Based on https://github.com/mogwi1983/policybot.
+Implemented in Go and distributed as a Docker Action. Based on [https://github.com/mogwi1983/policybot](https://github.com/mogwi1983/policybot).
 
 ## Features
 
@@ -12,6 +12,8 @@ Implemented in Go and distributed as a Docker Action. Based on https://github.co
 - **Fork PR support** — Works for PRs from forks (no secrets needed)
 - **Customizable types** — Configure which commit types are allowed
 - **Repo-level config** — Optional `.github/policybot.yml` for per-repo rules
+
+
 
 ## Quick Start
 
@@ -36,16 +38,22 @@ That's it. Every PR will now be checked.
 
 ## Configuration
 
+
+
 ### Action Inputs
 
-| Input | Default | Description |
-|-------|---------|-------------|
-| `github-token` | `${{ github.token }}` | Token for reading PR data |
-| `check-commits` | `true` | Validate commit messages |
-| `check-pr-title` | `true` | Validate PR title |
-| `min-description-length` | `0` | Min PR body chars (0 = off) |
-| `allowed-types` | `feat,fix,docs,...` | Allowed commit types |
-| `config-path` | `.github/policybot.yml` | Optional repo config file |
+
+| Input                    | Default                 | Description                 |
+| ------------------------ | ----------------------- | --------------------------- |
+| `github-token`           | `${{ github.token }}`   | Token for reading PR data   |
+| `check-commits`          | `true`                  | Validate commit messages    |
+| `check-pr-title`         | `true`                  | Validate PR title           |
+| `min-description-length` | `0`                     | Min PR body chars (0 = off) |
+| `allowed-types`          | `feat,fix,docs,...`     | Allowed commit types        |
+| `config-path`            | `.github/policybot.yml` | Optional repo config file   |
+
+
+
 
 ### Repo-Level Config (`.github/policybot.yml`)
 
@@ -55,6 +63,8 @@ check_pr_title: true
 min_description_length: 50
 allowed_types: feat,fix,docs,style,refactor,test,chore
 ```
+
+
 
 ## Allowed Commit Types
 
@@ -66,6 +76,8 @@ allowed_types: feat,fix,docs,style,refactor,test,chore
 go test ./...
 docker build -t policybot .
 ```
+
+
 
 ## License
 
