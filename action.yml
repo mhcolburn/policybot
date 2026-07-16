@@ -1,0 +1,28 @@
+name: 'PolicyBot - Commit Convention Enforcer'
+description: 'Enforce Conventional Commits, PR title format, and PR description quality in one action. Zero config to start.'
+author: 'Mark H. Colburn'
+branding:
+  icon: 'check-square'
+  color: 'purple'
+inputs:
+  github-token:
+    description: 'Token for reading PR data'
+    default: ${{ github.token }}
+  check-commits:
+    description: 'Validate each commit message against Conventional Commits'
+    default: 'true'
+  check-pr-title:
+    description: 'Validate the PR title instead of / in addition to commits'
+    default: 'true'
+  min-description-length:
+    description: 'Minimum PR body length in characters (0 = off)'
+    default: '0'
+  allowed-types:
+    description: 'Comma-separated list of allowed commit types'
+    default: 'feat,fix,docs,style,refactor,perf,test,build,ci,chore,revert'
+  config-path:
+    description: 'Optional repo config file'
+    default: '.github/policybot.yml'
+runs:
+  using: 'docker'
+  image: 'Dockerfile'
